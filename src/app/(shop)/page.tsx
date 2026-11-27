@@ -3,6 +3,7 @@ import { getPublicPosts } from '@/lib/posts';
 import { formatDate } from '@/lib/format';
 import { KindBadge } from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import { QUERY_MAX_LENGTH, QUERY_PLACEHOLDER } from '@/lib/post-filters';
 
 export default async function HomePage() {
   const posts = await getPublicPosts();
@@ -14,7 +15,10 @@ export default async function HomePage() {
         <p className="hero-description">Mất một món đồ, đừng vội lo. Tìm tin từ cộng đồng và giúp những món đồ trở về đúng người.</p>
         <form action="/posts" method="GET" className="hero-search">
           <label htmlFor="home-search">Bạn đang tìm món đồ nào?</label>
-          <div className="search-combo"><input id="home-search" name="q" placeholder="Ví, thẻ sinh viên, điện thoại..." /><Button variant="primary" type="submit">Tìm kiếm</Button></div>
+          <div className="search-combo">
+            <input id="home-search" name="q" type="search" placeholder={QUERY_PLACEHOLDER} maxLength={QUERY_MAX_LENGTH} />
+            <Button variant="primary" type="submit">Tìm kiếm</Button>
+          </div>
         </form>
         <div className="quick-links"><span>Xem theo loại:</span><Link href="/posts?kind=Thất%20lạc">Thất lạc</Link><Link href="/posts?kind=Nhặt%20được">Nhặt được</Link></div>
       </div>

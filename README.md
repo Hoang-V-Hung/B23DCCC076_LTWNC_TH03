@@ -4,7 +4,7 @@ Bài thực hành TH03, dùng Next.js 16 App Router, React và TypeScript. Giao 
 
 ## Tiến độ
 
-Đã hoàn thành **Phần 1: các trang công khai và chiến lược render** cùng bước chuẩn bị project. Chức năng đăng nhập, phân quyền, đăng tin và bộ test sẽ được bổ sung lần lượt trong Phần 2, 3, 4.
+Đã hoàn thành Phần 1 (các trang công khai) và Phần 2 (đăng nhập, phân quyền, kiểm duyệt tin). Phần 3 sẽ bổ sung danh sách cá nhân và đăng tin. Phần 4 sẽ bổ sung bộ kiểm thử.
 
 | Đường dẫn | Nội dung | Chiến lược render |
 | --- | --- | --- |
@@ -13,8 +13,11 @@ Bài thực hành TH03, dùng Next.js 16 App Router, React và TypeScript. Giao 
 | `/posts/[id]` | Chi tiết, metadata, OpenGraph, JSON-LD | SSG cho 10 tin đầu + ISR 30 giây |
 | `/robots.txt` | Quy tắc cho công cụ tìm kiếm | Tĩnh |
 | `/sitemap.xml` | Danh sách URL công khai | Động |
+| `/login` | Đăng nhập bằng tài khoản mẫu | SSR |
+| `/my-posts` | Trang thành viên có kiểm tra phiên | SSR |
+| `/admin` | Duyệt hoặc ẩn tin đang chờ | SSR |
 
-Hai route group `(shop)` và `(member)` đã được tạo. Layout `(member)` có dòng “Khu vực thành viên”, sẵn sàng cho Phần 2.
+Layout `(member)` hiển thị nhãn “Khu vực thành viên” trên hai trang riêng tư.
 
 ## Chạy ứng dụng
 
@@ -49,6 +52,18 @@ Dữ liệu mẫu có 36 tin: 24 được duyệt, 6 chờ duyệt, 6 đã ẩn.
 - `/posts`: giờ “Render lúc” đổi theo request. Chi tiết giữ giờ “Cập nhật lúc” trong chu kỳ ISR; sau 30 giây, request đầu kích hoạt tái tạo nền, request sau nhận HTML mới.
 
 Bản production đã được kiểm tra 62 điều kiện về dữ liệu, HTML, mã HTTP và cấu hình render.
+
+## Kiểm tra Phần 2
+
+| Tài khoản mẫu | Mật khẩu | Vai trò |
+| --- | --- | --- |
+| `sv01@ptit.edu.vn` | `sv123456` | Thành viên |
+| `sv02@ptit.edu.vn` | `sv123456` | Thành viên |
+| `admin@ptit.edu.vn` | `admin123` | Quản trị |
+
+- Mở `/my-posts` khi chưa đăng nhập để kiểm tra chuyển hướng tới `/login` và quay lại đúng địa chỉ sau khi đăng nhập.
+- Tài khoản thành viên vào `/admin` sẽ được chuyển tới `/forbidden`.
+- Tài khoản quản trị duyệt hoặc ẩn tin đang chờ tại `/admin`. Khi duyệt tin số 5, trang chủ và bảng tin hiện 25 tin, đồng thời `/posts/5` mở được ngay.
 
 ## Cấu hình cho các phần tiếp theo
 

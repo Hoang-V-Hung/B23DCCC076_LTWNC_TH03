@@ -1,12 +1,6 @@
 import { db } from './db';
-import { KINDS } from '@/data/posts';
-import type { Kind, Post } from '@/types';
-
-export interface PostFilters {
-  q?: string;
-  kind?: string;
-  sort?: string;
-}
+import type { Post } from '@/types';
+import type { PostFilters } from './post-filters';
 
 export function isPublic(post: Post): boolean {
   return post.status === 'approved' && !post.resolved;
@@ -15,7 +9,7 @@ export function isPublic(post: Post): boolean {
 export async function getPublicPosts(filters: PostFilters = {}): Promise<Post[]> {
   await new Promise((resolve) => setTimeout(resolve, 600));
   const query = filters.q?.toLocaleLowerCase('vi') ?? '';
-  const kind = KINDS.includes(filters.kind as Kind) ? filters.kind : undefined;
+  const { kind } = filters;
   const posts = db.posts.filter((post) =>
     isPublic(post) && post.title.toLocaleLowerCase('vi').includes(query) &&
     (!kind || post.kind === kind),
