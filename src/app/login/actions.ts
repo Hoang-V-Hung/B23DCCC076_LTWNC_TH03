@@ -2,21 +2,28 @@
 
 import { AuthError } from 'next-auth';
 import { signIn } from '@/auth';
+import { USERS } from '@/data/users';
 import { validateCredentials } from '@/lib/credentials';
 import type { CredentialErrors } from '@/lib/credentials';
+import type { Role } from '@/types';
 
 export interface LoginState {
   error?: string;
   fieldErrors?: CredentialErrors;
 }
 
-function safeCallbackUrl(value: FormDataEntryValue | null): string {
-  if (typeof value !== 'string' || !value.startsWith('/')) return '/my-posts';
+function loginDestination(value: FormDataEntryValue | null, role: Role | undefined): string {
+  const fallback = role === 'admin' ? '/admin' : '/my-posts';
+  if (typeof value !== 'string' || !value.startsWith('/')) return fallback;
 
   // Chỉ nhận đường dẫn nội bộ, kể cả sau khi URL được chuẩn hoá.
   const base = 'http://localhost';
   const url = URL.parse(value, base);
-  if (url?.origin !== base || url.pathname.startsWith('//')) return '/my-posts';
+  if (url?.origin !== base || url.pathname.startsWith('//')) return fallback;
+
+  if (role === 'admin' && (url.pathname === '/my-posts' || url.pathname.startsWith('/my-posts/'))) {
+    return fallback;
+  }
 
   return url.pathname + url.search + url.hash;
 }
@@ -28,11 +35,12 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   });
   if (!input.ok) return { fieldErrors: input.errors };
 
+  const role = USERS.find((user) => user.email === input.email)?.role;
   try {
     await signIn('credentials', {
       email: input.email,
       password: input.password,
-      redirectTo: safeCallbackUrl(formData.get('callbackUrl')),
+      redirectTo: loginDestination(formData.get('callbackUrl'), role),
     });
     return {};
   } catch (error) {

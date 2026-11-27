@@ -11,9 +11,13 @@ export default auth((request) => {
     return NextResponse.redirect(loginUrl);
   }
 
-  if ((pathname === '/admin' || pathname.startsWith('/admin/')) &&
-      !can(request.auth.user.role, 'post:moderate')) {
+  const { role } = request.auth.user;
+  if ((pathname === '/admin' || pathname.startsWith('/admin/')) && !can(role, 'post:moderate')) {
     return NextResponse.redirect(new URL('/forbidden', request.nextUrl));
+  }
+
+  if ((pathname === '/my-posts' || pathname.startsWith('/my-posts/')) && role === 'admin') {
+    return NextResponse.redirect(new URL('/admin', request.nextUrl));
   }
 
   return NextResponse.next();

@@ -1,15 +1,12 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { auth } from '@/auth';
-import Button from '@/components/ui/Button';
-import EmptyState from '@/components/ui/EmptyState';
 import PageHeading from '@/components/ui/PageHeading';
 import { STATUS_LABELS } from '@/components/ui/Badge';
 import { db } from '@/lib/db';
-import { formatDate } from '@/lib/format';
 import { can } from '@/lib/permissions';
 import { isPublic } from '@/lib/posts';
-import { moderatePost } from './actions';
+import ModerationQueue from './ModerationQueue';
 
 export const metadata: Metadata = {
   title: 'Kiểm duyệt tin đăng',
@@ -35,40 +32,7 @@ export default async function AdminPage() {
           <span aria-hidden="true"> | </span>
           <span>{STATUS_LABELS.hidden.label}: <strong>{hiddenCount}</strong></span>
         </p>
-        {pending.length > 0 ? (
-          <div className="table-scroll" tabIndex={0} role="region" aria-label="Danh sách tin đang chờ duyệt">
-            <table className="posts-table moderation-table">
-              <caption className="sr-only">Danh sách tin đang chờ duyệt</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Tiêu đề</th>
-                  <th scope="col">Ngày</th>
-                  <th scope="col">Người đăng</th>
-                  <th scope="col">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pending.map((post) => (
-                  <tr key={post.id}>
-                    <td><strong>{post.title}</strong></td>
-                    <td className="nowrap numeric">{formatDate(post.date)}</td>
-                    <td>{post.authorEmail}</td>
-                    <td>
-                      <div className="moderation-actions">
-                        <form action={moderatePost.bind(null, post.id, 'approved')}>
-                          <Button type="submit" variant="primary">Duyệt</Button>
-                        </form>
-                        <form action={moderatePost.bind(null, post.id, 'hidden')}>
-                          <Button type="submit">Ẩn</Button>
-                        </form>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <EmptyState title="Không còn tin chờ duyệt" />}
+        <ModerationQueue posts={pending.map(({ id, title, date, authorEmail }) => ({ id, title, date, authorEmail }))} />
       </section>
     </>
   );

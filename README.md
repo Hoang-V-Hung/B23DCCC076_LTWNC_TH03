@@ -4,7 +4,7 @@ Bài thực hành TH03, dùng Next.js 16 App Router, React và TypeScript. Giao 
 
 ## Tiến độ
 
-Đã hoàn thành Phần 1 (các trang công khai) và Phần 2 (đăng nhập, phân quyền, kiểm duyệt tin). Phần 3 sẽ bổ sung danh sách cá nhân và đăng tin. Phần 4 sẽ bổ sung bộ kiểm thử.
+Đã hoàn thành các trang công khai, đăng nhập, kiểm duyệt và quản lý tin cá nhân (Phần 1–3). Phần 4 sẽ bổ sung bộ kiểm thử.
 
 | Đường dẫn | Nội dung | Chiến lược render |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Bài thực hành TH03, dùng Next.js 16 App Router, React và TypeScript. Giao 
 | `/robots.txt` | Quy tắc cho công cụ tìm kiếm | Tĩnh |
 | `/sitemap.xml` | Danh sách URL công khai | Động |
 | `/login` | Đăng nhập bằng tài khoản mẫu | SSR |
-| `/my-posts` | Trang thành viên có kiểm tra phiên | SSR |
+| `/my-posts` | Đăng tin, lọc danh sách cá nhân, xem thêm và đánh dấu đã nhận lại | SSR |
 | `/admin` | Duyệt hoặc ẩn tin đang chờ | SSR |
 
 Layout `(member)` hiển thị nhãn “Khu vực thành viên” trên hai trang riêng tư.
@@ -61,9 +61,16 @@ Bản production đã được kiểm tra 62 điều kiện về dữ liệu, HT
 | `sv02@ptit.edu.vn` | `sv123456` | Thành viên |
 | `admin@ptit.edu.vn` | `admin123` | Quản trị |
 
-- Mở `/my-posts` khi chưa đăng nhập để kiểm tra chuyển hướng tới `/login` và quay lại đúng địa chỉ sau khi đăng nhập.
+- Mở `/my-posts` khi chưa đăng nhập để kiểm tra chuyển hướng tới `/login`. Thành viên quay lại đúng địa chỉ, quản trị viên được đưa đến `/admin`.
 - Tài khoản thành viên vào `/admin` sẽ được chuyển tới `/forbidden`.
-- Tài khoản quản trị duyệt hoặc ẩn tin đang chờ tại `/admin`. Khi duyệt tin số 5, trang chủ và bảng tin hiện 25 tin, đồng thời `/posts/5` mở được ngay.
+- Tài khoản quản trị vào `/admin` sau khi đăng nhập từ menu và có thể duyệt hoặc ẩn tin đang chờ. Khi duyệt tin số 5, trang chủ và bảng tin hiện 25 tin, đồng thời `/posts/5` mở được ngay.
+
+## Kiểm tra Phần 3
+
+- Khi chưa sửa dữ liệu mẫu, `sv01@ptit.edu.vn` có 27 tin và `sv02@ptit.edu.vn` có 9 tin. Trang hiện 8 tin đầu và tăng thêm 8 mỗi lần bấm **Xem thêm**. Bộ lọc theo trạng thái được giữ trên URL.
+- Gửi form trống để xem lỗi từng ô. Thử đổi loại liên hệ sang Email và nhập `abc` để kiểm tra thông báo và việc giữ lại dữ liệu đã nhập.
+- Tin hợp lệ được đưa lên đầu danh sách với trạng thái **Chờ duyệt**. Trang `/my-posts` dành cho thành viên. Quản trị viên mở đường dẫn này sẽ được đưa về `/admin`.
+- Thành viên có thể đánh dấu tin công khai của mình là **Đã nhận lại**. Trang chủ và bảng tin giảm số tin công khai, còn đường dẫn chi tiết của tin trả về 404.
 
 ## Cấu hình cho các phần tiếp theo
 
