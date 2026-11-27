@@ -4,7 +4,7 @@ Bài thực hành TH03, dùng Next.js 16 App Router, React và TypeScript. Giao 
 
 ## Tiến độ
 
-Đã hoàn thành các trang công khai, đăng nhập, kiểm duyệt và quản lý tin cá nhân (Phần 1–3). Phần 4 sẽ bổ sung bộ kiểm thử.
+Đã hoàn thành các trang công khai, đăng nhập, kiểm duyệt, quản lý tin cá nhân và bộ kiểm thử (Phần 1–4).
 
 | Đường dẫn | Nội dung | Chiến lược render |
 | --- | --- | --- |
@@ -72,9 +72,17 @@ Bản production đã được kiểm tra 62 điều kiện về dữ liệu, HT
 - Tin hợp lệ được đưa lên đầu danh sách với trạng thái **Chờ duyệt**. Trang `/my-posts` dành cho thành viên. Quản trị viên mở đường dẫn này sẽ được đưa về `/admin`.
 - Thành viên có thể đánh dấu tin công khai của mình là **Đã nhận lại**. Trang chủ và bảng tin giảm số tin công khai, còn đường dẫn chi tiết của tin trả về 404.
 
-## Cấu hình cho các phần tiếp theo
+## Kiểm tra Phần 4
 
-Auth.js và các thư viện Vitest/React Testing Library đã được cài trong bước chuẩn bị theo đề. Script `npm test`, `npm run coverage` và cấu hình kiểm thử đã có; các ca kiểm thử và ảnh coverage được thực hiện ở Phần 4. Coverage dùng `post-validate.ts` theo tên file ở yêu cầu chi tiết.
+```powershell
+npm test
+npm run coverage
+npm run build
+```
+
+Vitest và React Testing Library kiểm tra phân quyền, dữ liệu đăng tin, danh sách cá nhân, định dạng ngày và hành vi của form đăng tin. Lệnh đo độ phủ yêu cầu từng file `permissions.ts`, `post-validate.ts`, `format.ts` và `PostForm.tsx` đạt ít nhất 70% số dòng. Xem báo cáo chi tiết tại `coverage/index.html` hoặc [ảnh bảng độ phủ](coverage.png).
+
+## Cấu hình đăng nhập
 
 File `.env.example` chỉ có dòng `AUTH_SECRET=`. `.env.local` dùng cho khóa bí mật cục bộ. Nếu cần tạo lại khóa:
 

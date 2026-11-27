@@ -9,6 +9,11 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
     coverage: {
+      reporter: [
+        ['text', { skipFull: false }],
+        ['html-spa', { metricsToShow: ['statements', 'branches', 'functions', 'lines'] }],
+      ],
+      thresholds: { perFile: true, lines: 70 },
       include: [
         'src/lib/permissions.ts',
         'src/lib/post-validate.ts',
